@@ -38,14 +38,14 @@ export class CategoryLimitsValidator implements ValidatorConstraintInterface {
     );
 
     for (const type of Object.values(CategoryTypeEnum)) {
-      const config = CATEGORY_LIMITS_CONFIG[type as CategoryTypeEnum];
+      const config = CATEGORY_LIMITS_CONFIG[type];
       if (!config) {
         this.errorMessage = `Invalid category type: ${type}`;
         return false;
       }
 
       const typeName = type.charAt(0).toUpperCase() + type.slice(1);
-      const typeCategories = groupedCategories[type as CategoryTypeEnum] ?? [];
+      const typeCategories = groupedCategories[type] ?? [];
       const uniqueValues = new Set(
         typeCategories.map((category) => category.value),
       );
