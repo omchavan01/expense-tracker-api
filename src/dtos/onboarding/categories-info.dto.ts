@@ -22,8 +22,11 @@ export class CategoryInfo {
   @IsNotEmpty({ message: 'Value is required' })
   value: string;
 
+  @IsString()
+  @IsNotEmpty({ message: 'Icon is required' })
+  icon: string;
   @IsBoolean()
-  @IsDefined({ message: 'status is required' })
+  @IsDefined({ message: 'Status is required' })
   active: boolean;
 
   @IsEnum(CategoryTypeEnum)

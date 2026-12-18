@@ -5,7 +5,7 @@ export class InitialSchema1785739490599 implements MigrationInterface {
 
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(
-      `CREATE TABLE "currency" ("id" SERIAL NOT NULL, "code" character varying(3) NOT NULL, "name" character varying NOT NULL, "symbol" character varying NOT NULL, CONSTRAINT "UQ_723472e41cae44beb0763f4039c" UNIQUE ("code"), CONSTRAINT "PK_3cda65c731a6264f0e444cc9b91" PRIMARY KEY ("id"))`,
+      `CREATE TABLE "currency" ("id" SERIAL NOT NULL, "code" character varying(3) NOT NULL, "name" character varying NOT NULL, "symbol" character varying NOT NULL, "locale" character varying(35) NOT NULL DEFAULT 'en-US', CONSTRAINT "UQ_723472e41cae44beb0763f4039c" UNIQUE ("code"), CONSTRAINT "PK_3cda65c731a6264f0e444cc9b91" PRIMARY KEY ("id"))`,
     );
     await queryRunner.query(
       `CREATE TABLE "users" ("id" SERIAL NOT NULL, "currencyCode" character varying(3), "onboardingStep" integer NOT NULL DEFAULT '0', "isOnboardingCompleted" boolean NOT NULL DEFAULT false, "authInfoEmail" character varying(255) NOT NULL, "authInfoPassword" character varying(255) NOT NULL, "basicInfoFirstname" character varying, "basicInfoLastname" character varying, "basicInfoCurrentbalance" numeric(15,2), "tokenInfoRefreshtoken" character varying, "tokenInfoRefreshtokenexpiresat" TIMESTAMP WITH TIME ZONE, CONSTRAINT "UQ_a28ca0e399c489ecf1b97c4d8c8" UNIQUE ("authInfoEmail"), CONSTRAINT "PK_a3ffb1c0c8416b9fc6f907b7433" PRIMARY KEY ("id"))`,
@@ -17,7 +17,7 @@ export class InitialSchema1785739490599 implements MigrationInterface {
       `CREATE TYPE "public"."categories_categorytype_enum" AS ENUM('expense', 'income')`,
     );
     await queryRunner.query(
-      `CREATE TABLE "categories" ("id" SERIAL NOT NULL, "title" character varying(255) NOT NULL, "value" character varying(255) NOT NULL, "active" boolean NOT NULL DEFAULT true, "categoryType" "public"."categories_categorytype_enum" NOT NULL, "userId" integer NOT NULL, CONSTRAINT "UQ_557b1d2ba5e445c3a4e234f5dc9" UNIQUE ("title", "userId"), CONSTRAINT "PK_24dbc6126a28ff948da33e97d3b" PRIMARY KEY ("id"))`,
+      `CREATE TABLE "categories" ("id" SERIAL NOT NULL, "title" character varying(255) NOT NULL, "value" character varying(255) NOT NULL,"icon" character varying(255) NOT NULL DEFAULT 'Tag', "active" boolean NOT NULL DEFAULT true, "categoryType" "public"."categories_categorytype_enum" NOT NULL, "userId" integer NOT NULL, CONSTRAINT "UQ_557b1d2ba5e445c3a4e234f5dc9" UNIQUE ("title", "userId"), CONSTRAINT "PK_24dbc6126a28ff948da33e97d3b" PRIMARY KEY ("id"))`,
     );
     await queryRunner.query(
       `CREATE INDEX "IDX_e94de3e9d6fef13db56051af87" ON "categories" ("userId", "categoryType") `,

@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsNotEmpty, IsString, ValidateNested } from 'class-validator';
+import { IsNotEmpty, IsString, Matches, ValidateNested } from 'class-validator';
 
 export class BasicInfo {
   @IsString()
@@ -15,6 +15,9 @@ export class BasicInfo {
 
   @IsString({ message: 'Current balance must be a valid number' })
   @IsNotEmpty({ message: 'Current balance is required' })
+  @Matches(/^\d{1,13}(\.\d{1,2})?$/, {
+    message: 'Current balance must be a valid number (max 2 decimal places)',
+  })
   currentBalance: string;
 }
 
