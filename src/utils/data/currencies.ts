@@ -1,9 +1,4 @@
-export interface StaticCurrency {
-  code: string;
-  name: string;
-  symbol: string;
-  locale: string;
-}
+import { StaticCurrency } from '../types';
 
 export const CURRENCIES: StaticCurrency[] = [
   {

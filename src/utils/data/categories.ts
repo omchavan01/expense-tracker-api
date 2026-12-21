@@ -1,0 +1,103 @@
+import { StaticCategory } from '../types';
+import { CategoryTypeEnum } from '../enums/category-type-enum';
+
+export const categories: StaticCategory[] = [
+  {
+    categoryType: CategoryTypeEnum.EXPENSE,
+    title: 'Groceries',
+    value: 'groceries',
+    icon: 'ShoppingCart',
+    active: true,
+  },
+  {
+    categoryType: CategoryTypeEnum.EXPENSE,
+    title: 'Restaurants & Dining',
+    value: 'restaurants-&-dining',
+    icon: 'Utensils',
+    active: true,
+  },
+  {
+    categoryType: CategoryTypeEnum.EXPENSE,
+    title: 'Transportation',
+    value: 'transportation',
+    icon: 'Bus',
+    active: true,
+  },
+  {
+    categoryType: CategoryTypeEnum.EXPENSE,
+    title: 'Rent & Housing',
+    value: 'rent-&-housing',
+    icon: 'House',
+    active: true,
+  },
+  {
+    categoryType: CategoryTypeEnum.EXPENSE,
+    title: 'Utilities',
+    value: 'utilities',
+    icon: 'Zap',
+    active: true,
+  },
+  {
+    categoryType: CategoryTypeEnum.EXPENSE,
+    title: 'Entertainment',
+    value: 'entertainment',
+    icon: 'Clapperboard',
+    active: false,
+  },
+  {
+    categoryType: CategoryTypeEnum.EXPENSE,
+    title: 'Travel',
+    value: 'travel',
+    icon: 'Plane',
+    active: false,
+  },
+  {
+    categoryType: CategoryTypeEnum.EXPENSE,
+    title: 'Healthcare',
+    value: 'healthcare',
+    icon: 'HeartPulse',
+    active: false,
+  },
+  {
+    categoryType: CategoryTypeEnum.EXPENSE,
+    title: 'Shopping',
+    value: 'shopping',
+    icon: 'ShoppingBag',
+    active: false,
+  },
+  {
+    categoryType: CategoryTypeEnum.EXPENSE,
+    title: 'Education',
+    value: 'education',
+    icon: 'GraduationCap',
+    active: false,
+  },
+  {
+    categoryType: CategoryTypeEnum.INCOME,
+    title: 'Salary',
+    value: 'salary',
+    icon: 'Briefcase',
+    active: true,
+  },
+  {
+    categoryType: CategoryTypeEnum.INCOME,
+    title: 'Freelancing',
+    value: 'freelancing',
+    icon: 'Laptop',
+    active: false,
+  },
+  {
+    categoryType: CategoryTypeEnum.INCOME,
+    title: 'Investments',
+    value: 'investments',
+    icon: 'TrendingUp',
+    active: false,
+  },
+  {
+    categoryType: CategoryTypeEnum.INCOME,
+    title: 'Rental Income',
+    value: 'rental-income',
+    icon: 'Building2',
+    active: false,
+  },
+];

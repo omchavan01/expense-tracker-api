@@ -22,7 +22,6 @@ export class AuthController {
     return this.otpService.newUserSendOtp(dto.email);
   }
 
-  // Using same dto as new user send otp to avoid code duplication
   @Post('/reset-password/send-otp')
   resetPasswordSendOtp(@Body() dto: NewUserSendOtpDto) {
     return this.otpService.resetPasswordSendOtp(dto.email);
@@ -46,7 +45,6 @@ export class AuthController {
     });
   }
 
-  // Using same dto as set password to avoid code duplication
   @Post('/reset-password')
   resetPassword(@Body() dto: SetPasswordDto) {
     return this.authService.resetPassword({
