@@ -24,21 +24,13 @@ export class OtpService {
     private readonly mailService: MailService,
   ) {}
 
-  async newUserSendOtp(email: string) {
-    const user = await this.usersRepository.findOne({
-      where: { authInfo: { email } },
-    });
-    // Check if user already exists
-    if (user) throw new ConflictException('User already exists');
-
-    // Generate OTP
+  async sendOtp(email: string) {
     const otp = randomInt(1000, 10000).toString();
 
     if (!(await this.otpRateLimitService.rateLimit(email))) {
       throw new BadRequestException('Too many OTP requests. Try again later.');
     }
 
-    // Update or Insert OTP to database
     await this.otpsRepository.upsert(
       {
         email,
@@ -49,13 +41,20 @@ export class OtpService {
       ['email'],
     );
 
-    // Send OTP to email and catch error
     try {
       await this.mailService.sendOtp(email, otp);
     } catch (error) {
       if (error) throw new InternalServerErrorException('Failed to send OTP');
     }
+  }
 
+  async newUserSendOtp(email: string) {
+    const user = await this.usersRepository.findOne({
+      where: { authInfo: { email } },
+    });
+    if (user) throw new ConflictException('User already exists');
+
+    await this.sendOtp(email);
     return {
       message: 'OTP sent successfully',
       result: [],
@@ -67,34 +66,9 @@ export class OtpService {
       where: { authInfo: { email } },
     });
 
-    // Check if user exists
     if (!user) throw new NotFoundException('User not found');
 
-    // Generate OTP
-    const otp = randomInt(1000, 10000).toString();
-
-    if (!(await this.otpRateLimitService.rateLimit(email))) {
-      throw new BadRequestException('Too many OTP requests. Try again later.');
-    }
-
-    // Update or Insert OTP to database
-    await this.otpsRepository.upsert(
-      {
-        email,
-        otp,
-        isVerified: false,
-        expiresAt: new Date(Date.now() + 3 * 60 * 1000),
-      },
-      ['email'],
-    );
-
-    // Send OTP to email and catch error
-    try {
-      await this.mailService.sendOtp(email, otp);
-    } catch (error) {
-      if (error) throw new InternalServerErrorException('Failed to send OTP');
-    }
-
+    await this.sendOtp(email);
     return {
       message: 'OTP sent successfully',
       result: [],
@@ -111,11 +85,9 @@ export class OtpService {
       },
     });
 
-    // Check if OTP does not exist
     if (!otpData)
       throw new NotFoundException('You have entered an invalid OTP');
 
-    // Verify OTP
     await this.otpsRepository.update(otpData.id, { isVerified: true });
     return {
       message: 'OTP verified successfully',
@@ -132,35 +104,10 @@ export class OtpService {
       },
     });
 
-    // Check if OTP exists
     if (otpData)
       throw new ConflictException('An OTP already exists for this email');
 
-    // Generate OTP
-    const otp = randomInt(1000, 10000).toString();
-
-    if (!(await this.otpRateLimitService.rateLimit(email))) {
-      throw new BadRequestException('Too many OTP requests. Try again later.');
-    }
-
-    // Update or Insert OTP to database
-    await this.otpsRepository.upsert(
-      {
-        email,
-        otp,
-        isVerified: false,
-        expiresAt: new Date(Date.now() + 3 * 60 * 1000),
-      },
-      ['email'],
-    );
-
-    // Send OTP to email and catch error
-    try {
-      await this.mailService.sendOtp(email, otp);
-    } catch (error) {
-      if (error) throw new InternalServerErrorException('Failed to send OTP');
-    }
-
+    await this.sendOtp(email);
     return {
       message: 'OTP resent successfully',
       result: [],

@@ -40,6 +40,7 @@ export class CurrencyService implements OnModuleInit {
     const formattedCurrencies = currencies.map((currency) => ({
       code: currency.code,
       name: `${currency.code} - ${formatCurrencyName(currency.name)}`,
+      locale: currency.locale,
     }));
     return {
       message: 'Currencies fetched successfully',

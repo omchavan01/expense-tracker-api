@@ -25,6 +25,9 @@ export class Categories {
   @Column({ type: 'varchar', nullable: false, length: 255 })
   value: string;
 
+  @Column({ type: 'varchar', nullable: false, length: 255, default: 'Tag' })
+  icon: string;
+
   @Column({ type: 'boolean', default: true })
   active: boolean;
 

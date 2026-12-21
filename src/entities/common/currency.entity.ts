@@ -13,4 +13,7 @@ export class Currency {
 
   @Column({ type: 'varchar', nullable: false })
   symbol: string;
+
+  @Column({ type: 'varchar', length: 35, nullable: false, default: 'en-US' })
+  locale: string;
 }
