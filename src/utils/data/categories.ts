@@ -12,7 +12,7 @@ export const categories: StaticCategory[] = [
   {
     categoryType: CategoryTypeEnum.EXPENSE,
     title: 'Restaurants & Dining',
-    value: 'restaurants-&-dining',
+    value: 'restaurants-dining',
     icon: 'Utensils',
     active: true,
   },
@@ -26,7 +26,7 @@ export const categories: StaticCategory[] = [
   {
     categoryType: CategoryTypeEnum.EXPENSE,
     title: 'Rent & Housing',
-    value: 'rent-&-housing',
+    value: 'rent-housing',
     icon: 'House',
     active: true,
   },

@@ -12,6 +12,13 @@ const CATEGORY_LIMITS = {
   },
 };
 
+const convertToCategoryValue = (title: string) =>
+  title
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
 const countByType = (categories: UserCategory[], type: CategoryTypeEnum) =>
   categories.filter((category) => category.categoryType === type).length;
 
@@ -53,6 +60,7 @@ const validateTotalLimit = (
 
 export {
   CATEGORY_LIMITS,
+  convertToCategoryValue,
   countByType,
   countActiveByType,
   validateMinActive,

@@ -29,22 +29,24 @@ export class OnboardingService {
     if (user.onboardingStep !== 0)
       throw new BadRequestException('Basic Info already completed');
 
-    const updatedUser = await this.usersRepository.save({
-      ...user,
-      basicInfo: {
-        firstName: basicInfo.firstName,
-        lastName: basicInfo.lastName,
-        currentBalance: basicInfo.currentBalance,
+    await this.usersRepository.update(
+      { id: userId },
+      {
+        basicInfo: {
+          firstName: basicInfo.firstName,
+          lastName: basicInfo.lastName,
+          currentBalance: basicInfo.currentBalance,
+        },
+        currencyCode: basicInfo.currencyCode,
+        onboardingStep: 1,
       },
-      currencyCode: basicInfo.currencyCode,
-      onboardingStep: 1,
-    });
+    );
 
     return {
       message: 'Basic Info completed successfully',
       result: {
-        onboardingStep: updatedUser?.onboardingStep,
-        isOnboardingCompleted: updatedUser?.isOnboardingCompleted,
+        onboardingStep: 1,
+        isOnboardingCompleted: false,
       },
     };
   }
@@ -62,12 +64,10 @@ export class OnboardingService {
       where: { userId },
     });
 
-    // Every submitted id must belong to this user
     const ownedIds = new Set(userCategories.map((category) => category.id));
     if (categoriesInfo.some((category) => !ownedIds.has(category.id)))
       throw new BadRequestException('Invalid category provided');
 
-    // Final state: submitted flag wins, anything not submitted stays as is
     const nextActive = new Map(
       categoriesInfo.map((category) => [category.id, category.active]),
     );
