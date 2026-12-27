@@ -32,14 +32,14 @@ export class UsersService {
         symbol: user.currency?.symbol,
       },
       currentBalance: user.basicInfo.currentBalance,
-      categories: user.categoriesInfo
-        .filter((category) => category.active)
-        .map((category) => ({
-          id: category.id,
-          title: category.title,
-          value: category.value,
-          categoryType: category.categoryType,
-        })),
+      categories: user.categoriesInfo.map((category) => ({
+        id: category.id,
+        title: category.title,
+        value: category.value,
+        icon: category.icon,
+        active: category.active,
+        categoryType: category.categoryType,
+      })),
     };
 
     return {

@@ -1,39 +1,29 @@
 import { Type } from 'class-transformer';
 import {
-  IsNotEmpty,
-  IsString,
   IsBoolean,
+  IsArray,
   ValidateNested,
   IsDefined,
-  IsArray,
-  IsEnum,
-  Validate,
+  IsInt,
+  ArrayNotEmpty,
+  ArrayUnique,
 } from 'class-validator';
 
-import { CategoryLimitsValidator } from '../custom-validators/category-limits.validator';
-import { CategoryTypeEnum } from 'src/utils/enums/category-type-enum';
-
 export class CategoryInfo {
-  @IsString()
-  @IsNotEmpty({ message: 'Title is required' })
-  title: string;
-
-  @IsString()
-  @IsNotEmpty({ message: 'Value is required' })
-  value: string;
+  @IsInt()
+  id: number;
 
   @IsBoolean()
-  @IsDefined({ message: 'status is required' })
+  @IsDefined({ message: 'Status is required' })
   active: boolean;
-
-  @IsEnum(CategoryTypeEnum)
-  @IsNotEmpty({ message: 'Category type is required' })
-  categoryType: CategoryTypeEnum;
 }
 
 export class OnboardingCategoriesInfoDto {
   @IsArray()
-  @Validate(CategoryLimitsValidator)
+  @ArrayNotEmpty({ message: 'Category info is required' })
+  @ArrayUnique((category: CategoryInfo) => category.id, {
+    message: 'Duplicate category IDs are not allowed',
+  })
   @ValidateNested({ each: true })
   @Type(() => CategoryInfo)
   categoriesInfo: CategoryInfo[];

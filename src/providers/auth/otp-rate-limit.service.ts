@@ -23,7 +23,7 @@ export class OtpRateLimitService {
 
     const key = `otp:rate:limit:${email}`;
     const limit = 3;
-    const ttlSeconds = 60; // 1 minute
+    const ttlSeconds = 60;
     const count = await this.redis.incr(key);
 
     if (count === 1) {
